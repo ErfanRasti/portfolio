@@ -81,6 +81,8 @@ export const getSanitizedConfig = (
         email: config?.social?.email,
         telegram: config?.social?.telegram,
         researchGate: config?.social?.researchGate,
+        googleScholar: config?.social?.googleScholar,
+        orcid: config?.social?.orcid,
         discord: config?.social?.discord,
       },
       resume: {
@@ -100,6 +102,12 @@ export const getSanitizedConfig = (
           (certification) =>
             certification.year || certification.name || certification.body,
         ) || [],
+      certificationsHeader: config?.certificationsHeader || 'Certification',
+      highlights: {
+        summary: config?.highlights?.summary || '',
+        stats: config?.highlights?.stats || [],
+        interests: config?.highlights?.interests || [],
+      },
       educations:
         config?.educations?.filter(
           (item) => item.institution || item.degree || item.from || item.to,

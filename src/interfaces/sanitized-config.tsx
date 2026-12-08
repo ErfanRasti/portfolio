@@ -47,6 +47,8 @@ export interface SanitizedSocial {
   x?: string;
   mastodon?: string;
   researchGate?: string;
+  googleScholar?: string;
+  orcid?: string;
   facebook?: string;
   instagram?: string;
   reddit?: string;
@@ -100,6 +102,12 @@ export interface SanitizedPublication {
   description?: string;
 }
 
+export interface SanitizedHighlights {
+  summary: string;
+  stats: Array<{ value: string; label: string }>;
+  interests: Array<string>;
+}
+
 export interface SanitizedGoogleAnalytics {
   id?: string;
 }
@@ -134,6 +142,8 @@ export interface SanitizedConfig {
   experiences: Array<SanitizedExperience>;
   educations: Array<SanitizedEducation>;
   certifications: Array<SanitizedCertification>;
+  certificationsHeader: string;
+  highlights: SanitizedHighlights;
   publications: Array<SanitizedPublication>;
   googleAnalytics: SanitizedGoogleAnalytics;
   hotjar: SanitizedHotjar;
